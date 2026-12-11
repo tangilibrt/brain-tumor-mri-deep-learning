@@ -19,6 +19,10 @@ SEUIL_BORDURE = 10                      # pixels > 10 = cerveau (le noir des JPE
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 
+ROOT_DIR = Path(__file__).resolve().parent.parent      # src/donnees.py → racine du projet
+
+def absolu(chemin):
+    return ROOT_DIR / chemin
 
 # ------------------------------------------------------------------ prétraitement (une seule fois)
 
@@ -63,7 +67,7 @@ def pretraiter_manifestes(processed_dir, taille=TAILLE, noms=("train", "val", "t
         for chemin, h in zip(m["chemin"], m["hash"]):
             sortie = dossier / f"{h}.png"
             if not sortie.exists():
-                pretraiter_image(chemin, taille).save(sortie)
+                pretraiter_image(absolu(chemin), taille).save(sortie)
             sorties.append(str(sortie))
         m[colonne] = sorties
         m.to_csv(chemin_csv, index=False)
@@ -75,7 +79,7 @@ def calculer_mean_std(manifeste_train, taille=TAILLE):
     m = pd.read_csv(manifeste_train)
     somme, somme_carres, n = 0.0, 0.0, 0
     for chemin in m[f"chemin_{taille}"]:
-        a = np.asarray(Image.open(chemin), dtype=np.float64) / 255.0
+        a = np.asarray(Image.open(absolu(chemin)), dtype=np.float64) / 255.0
         somme += a.sum()
         somme_carres += (a ** 2).sum()
         n += a.size
@@ -130,7 +134,7 @@ class IRMDataset(Dataset):
 
     def __init__(self, manifeste, transform=None, taille=TAILLE):
         m = pd.read_csv(manifeste)
-        self.chemins = m[f"chemin_{taille}"].tolist()
+        self.chemins = [absolu(c) for c in m[f"chemin_{taille}"]]
         self.labels = m["label"].tolist()
         self.classes = sorted(m["classe"].unique())
         self.transform = transform

@@ -11,3 +11,4 @@ kagglehub
 ipykernel
 ipywidgets
 dotenv
+imagehash
