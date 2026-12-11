@@ -1,0 +1,92 @@
+[
+  {
+    "fichier": "img/prj-03/calibration_resnet18_ft.webp",
+    "source_png": "calibration_resnet18_ft.png",
+    "largeur": 1600,
+    "hauteur": 666,
+    "octets_png": 98877,
+    "octets_webp": 38610,
+    "alt": "Diagramme de fiabilité du modèle resnet18 fine-tuné : accuracy par tranche de confiance, comparée à la diagonale idéale.",
+    "legende": "Diagramme de fiabilité (confiance contre accuracy)."
+  },
+  {
+    "fichier": "img/prj-03/confusion_test_resnet18_finetune.webp",
+    "source_png": "confusion_test_resnet18_finetune.png",
+    "largeur": 1600,
+    "hauteur": 675,
+    "octets_png": 83557,
+    "octets_webp": 38394,
+    "alt": "Matrice de confusion 4 × 4 du modèle resnet18 fine-tuné sur le jeu de test, classes glioma, meningioma, notumor et pituitary.",
+    "legende": "Matrice de confusion sur le test (1 384 images, 97 erreurs)."
+  },
+  {
+    "fichier": "img/prj-03/erreurs_resnet18_ft.webp",
+    "source_png": "erreurs_resnet18_ft.png",
+    "largeur": 1600,
+    "hauteur": 936,
+    "octets_png": 1334462,
+    "octets_webp": 110690,
+    "alt": "Les 8 images mal classées de la validation, chacune titrée par sa vraie classe, sa classe prédite et sa confiance.",
+    "legende": "Les 8 erreurs de validation, avec la confiance du modèle."
+  },
+  {
+    "fichier": "img/prj-03/gradcam_correctes.webp",
+    "source_png": "gradcam_correctes.png",
+    "largeur": 1600,
+    "hauteur": 836,
+    "octets_png": 3385775,
+    "octets_webp": 163896,
+    "alt": "Grille d'IRM bien classées de la validation, chacune accompagnée de sa carte de chaleur Grad-CAM superposée.",
+    "legende": "Grad-CAM sur des images de validation bien classées."
+  },
+  {
+    "fichier": "img/prj-03/gradcam_erreurs.webp",
+    "source_png": "gradcam_erreurs.png",
+    "largeur": 1465,
+    "hauteur": 4065,
+    "octets_png": 4175224,
+    "octets_webp": 372460,
+    "alt": "IRM de validation mal classées avec deux cartes Grad-CAM chacune, pour la vraie classe et pour la classe prédite.",
+    "legende": "Grad-CAM sur les erreurs de validation : vraie classe et classe prédite."
+  },
+  {
+    "fichier": "img/prj-03/seuil_doute_resnet18_ft.webp",
+    "source_png": "seuil_doute_resnet18_ft.png",
+    "largeur": 1184,
+    "hauteur": 660,
+    "octets_png": 54103,
+    "octets_webp": 25422,
+    "alt": "Courbes de l'accuracy sur les cas couverts et de la couverture en fonction du seuil de confiance, avec le seuil 0,94 retenu.",
+    "legende": "Accuracy couverte et couverture selon le seuil de confiance."
+  },
+  {
+    "fichier": "img/prj-03/exemples_classes.webp",
+    "source_png": "exemples_classes.png",
+    "largeur": 1600,
+    "hauteur": 1144,
+    "octets_png": 1720227,
+    "octets_webp": 201264,
+    "alt": "Grille de 24 IRM d'origine du train, 6 par classe (glioma, meningioma, notumor, pituitary), chacune titrée par sa taille en pixels : 512 × 512 pour presque toutes les tumeurs, tailles variées et souvent plus petites pour notumor.",
+    "legende": "Exemples du train par classe, avec la taille d'origine de chaque image : le biais de source se voit à l'œil nu."
+  },
+  {
+    "fichier": "img/prj-03/batch_augmente.webp",
+    "source_png": "batch_augmente.png",
+    "largeur": 1600,
+    "hauteur": 487,
+    "octets_png": 1012524,
+    "octets_webp": 86456,
+    "alt": "Seize IRM d'un batch d'entraînement après augmentation : rotations et translations légères, contraste modifié, symétries, et plusieurs images floutées par la dégradation de résolution.",
+    "legende": "Un batch du train après augmentation : certaines images sont volontairement dégradées (réduites puis ré-agrandies)."
+  },
+  {
+    "fichier": "img/prj-03/courbes_resnet18.webp",
+    "source_png": "courbes_resnet18.png",
+    "largeur": 1600,
+    "hauteur": 553,
+    "octets_png": 108811,
+    "octets_webp": 46112,
+    "alt": "Deux graphiques : à gauche la loss d'entraînement et de validation, à droite la macro-F1 de validation, pour la phase 1 (8 epochs) puis le fine-tuning (22 epochs), avec la meilleure epoch de chaque phase marquée.",
+    "legende": "Courbes de la phase 1 puis du fine-tuning de resnet18, reconstruites depuis le journal d'entraînement. Les courbes de la baseline (entraînée sur Kaggle) n'ont pas été conservées."
+  }
+]

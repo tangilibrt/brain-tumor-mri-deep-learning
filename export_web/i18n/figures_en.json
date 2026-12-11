@@ -1,0 +1,110 @@
+[
+  {
+    "fr": "img/prj-03/confusion_test_resnet18_finetune.webp",
+    "en": "img/prj-03/confusion_test_resnet18_finetune_en.webp",
+    "largeur": 1600,
+    "hauteur": 675,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      675
+    ]
+  },
+  {
+    "fr": "img/prj-03/calibration_resnet18_ft.webp",
+    "en": "img/prj-03/calibration_resnet18_ft_en.webp",
+    "largeur": 1600,
+    "hauteur": 666,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      666
+    ]
+  },
+  {
+    "fr": "img/prj-03/seuil_doute_resnet18_ft.webp",
+    "en": "img/prj-03/seuil_doute_resnet18_ft_en.webp",
+    "largeur": 1184,
+    "hauteur": 659,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1184,
+      660
+    ]
+  },
+  {
+    "fr": "img/prj-03/gradcam_correctes.webp",
+    "en": "img/prj-03/gradcam_correctes_en.webp",
+    "largeur": 1600,
+    "hauteur": 836,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      836
+    ]
+  },
+  {
+    "fr": "img/prj-03/gradcam_erreurs.webp",
+    "en": "img/prj-03/gradcam_erreurs_en.webp",
+    "largeur": 1465,
+    "hauteur": 4064,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1465,
+      4065
+    ]
+  },
+  {
+    "fr": "img/prj-03/erreurs_resnet18_ft.webp",
+    "en": "img/prj-03/erreurs_resnet18_ft_en.webp",
+    "largeur": 1600,
+    "hauteur": 936,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      936
+    ]
+  },
+  {
+    "fr": "img/prj-03/exemples_classes.webp",
+    "en": "img/prj-03/exemples_classes_en.webp",
+    "largeur": 1600,
+    "hauteur": 1144,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      1144
+    ]
+  },
+  {
+    "fr": "img/prj-03/batch_augmente.webp",
+    "en": "img/prj-03/batch_augmente_en.webp",
+    "largeur": 1600,
+    "hauteur": 487,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      487
+    ]
+  },
+  {
+    "fr": "img/prj-03/courbes_resnet18.webp",
+    "en": "img/prj-03/courbes_resnet18_en.webp",
+    "largeur": 1600,
+    "hauteur": 553,
+    "raison": null,
+    "fr_existe": true,
+    "fr_taille": [
+      1600,
+      553
+    ]
+  }
+]

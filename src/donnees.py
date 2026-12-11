@@ -24,6 +24,15 @@ ROOT_DIR = Path(__file__).resolve().parent.parent      # src/donnees.py → raci
 def absolu(chemin):
     return ROOT_DIR / chemin
 
+
+def relatif(chemin):
+    """Chemin relatif à la racine (portable entre machines) ; absolu s'il est hors du projet."""
+    chemin = Path(chemin).resolve()
+    try:
+        return chemin.relative_to(ROOT_DIR).as_posix()
+    except ValueError:
+        return str(chemin)
+
 # ------------------------------------------------------------------ prétraitement (une seule fois)
 
 def recadrer(img, seuil=SEUIL_BORDURE):
@@ -68,7 +77,7 @@ def pretraiter_manifestes(processed_dir, taille=TAILLE, noms=("train", "val", "t
             sortie = dossier / f"{h}.png"
             if not sortie.exists():
                 pretraiter_image(absolu(chemin), taille).save(sortie)
-            sorties.append(str(sortie))
+            sorties.append(relatif(sortie))
         m[colonne] = sorties
         m.to_csv(chemin_csv, index=False)
         print(f"{nom:5s} {len(m):5d} images → {dossier.name}/")

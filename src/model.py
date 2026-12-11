@@ -1,6 +1,9 @@
 import copy
 import time
+from datetime import datetime
+from pathlib import Path
 
+import pandas as pd
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -162,16 +165,13 @@ def fit(model, optimizer, train_loader, val_loader, loss_fn, device, weights,
                 print(f"Early stopping : {patience} epochs sans amélioration")
             break
 
+    if best_weights is None:                 # val loss NaN à chaque epoch : rien à recharger
+        raise RuntimeError("Aucune epoch valide : la val loss n'a jamais été finie (NaN/inf).")
     model.load_state_dict(best_weights)      # sur place : pas de réaffectation
     historique["best_epoch"] = best_epoch
     if verbose:
         print(f"Meilleure epoch : {best_epoch} (val loss {best_loss:.4f})")
     return historique
-
-from datetime import datetime
-from pathlib import Path
-
-import pandas as pd
 
 CLASSES = ["glioma", "meningioma", "notumor", "pituitary"]
 

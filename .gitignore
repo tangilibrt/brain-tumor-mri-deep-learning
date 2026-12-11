@@ -1,0 +1,26 @@
+# Données Kaggle et images prétraitées (régénérables avec les notebooks)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Modèles entraînés (lourds) ; la version web est publiée sur le portfolio
+models/*.pt
+
+# IDE et outils locaux
+.idea/
+.claude/
+.mcp.json
+__pycache__/
+*.pyc
+
+# export_web : artefacts lourds, captures et fichiers de travail
+export_web/*.onnx
+export_web/*.npy
+export_web/s2/
+export_web/verification*/
+export_web/intercalaires/
+export_web/postit/
+export_web/journal/
+export_web/i18n/*.png
+export_web/i18n/*.html
